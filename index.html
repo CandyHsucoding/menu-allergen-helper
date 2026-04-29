@@ -243,11 +243,12 @@
 <body>
   <div class="wrap">
     <section class="hero">
-      <div class="badge">格式保留版</div>
+      <div class="badge">校園午餐作業工具</div>
       <h1>菜單過敏原標示小幫手</h1>
       <p class="lead">
-        這版改用比較重視保留原始 Excel 樣式的處理方式。目標是只改菜單文字本身，
-        讓日期、欄寬、格式和其他不相關內容盡量維持原來的樣子。
+        這個工具用來協助處理每月菜單的過敏原標示作業。
+        系統會只修改你指定範圍內的菜單名稱，盡量保留原始 Excel 的日期、欄寬與版面格式，
+        讓日常作業更快速、也更不容易出錯。
       </p>
     </section>
 
@@ -255,7 +256,8 @@
       <div class="card">
         <h2>1. 上傳與設定</h2>
         <p class="subtext">
-          預設處理範圍是 D4:I25，標記符號是 ☆。如果別的學校版型不同，可以自己改範圍。
+          預設處理範圍是 D4:I25，標記符號是 ☆。如果不同學校或不同月份的菜單版型不一樣，
+          可以自行調整處理範圍。
         </p>
 
         <div class="field">
@@ -290,7 +292,17 @@
         </div>
 
         <div class="note">
-          建議用一般 Chrome 或 Edge 開啟這個檔案再下載。Codex 內建瀏覽器對 `file:///` 的下載限制仍可能干擾測試。
+          <strong>使用方式</strong><br>
+          1. 上傳原始菜單 Excel<br>
+          2. 確認處理範圍與標記符號<br>
+          3. 如有不需要標記的品名，可先填入白名單<br>
+          4. 先看處理後預覽，確認內容無誤後再下載 Excel
+        </div>
+
+        <div class="note">
+          <strong>使用提醒</strong><br>
+          建議用一般 Chrome 或 Edge 開啟這個檔案再下載。
+          若是在特殊瀏覽器環境中測試，下載行為可能會受到環境限制影響。
         </div>
       </div>
 
@@ -307,6 +319,12 @@
             <thead></thead>
             <tbody></tbody>
           </table>
+        </div>
+
+        <div class="note">
+          <strong>預覽說明</strong><br>
+          預覽區會顯示第一個工作表中、你指定範圍內的內容。
+          如果看到標記位置正確，再下載處理後的 Excel 即可。
         </div>
       </div>
     </section>
