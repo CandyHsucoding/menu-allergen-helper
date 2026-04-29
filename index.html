@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>菜單過敏原標示小幫手</title>
+  <style>
+    :root {
+      --bg: #fffaf2;
+      --panel: rgba(255, 255, 255, 0.94);
+      --line: #eadbc2;
+      --text: #483729;
+      --muted: #786452;
+      --accent: #0f766e;
+      --accent-2: #f59e0b;
+      --soft: #eef8f7;
+      --shadow: 0 18px 40px rgba(113, 82, 46, 0.14);
+      --error: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(245, 158, 11, 0.12), transparent 28%),
+        radial-gradient(circle at right, rgba(15, 118, 110, 0.14), transparent 30%),
+        linear-gradient(180deg, #fffefb 0%, var(--bg) 100%);
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 28px auto 40px;
+    }
+
+    .hero, .card {
+      background: var(--panel);
+      border: 1px solid rgba(234, 219, 194, 0.9);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #fff2d5;
+      color: #9a6700;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.15;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+    }
+
+    .card {
+      padding: 22px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .subtext {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .inline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    input[type="file"],
+    input[type="text"],
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fffdfa;
+      color: var(--text);
+      padding: 14px 16px;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 120ms ease, opacity 120ms ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .primary { background: var(--accent); color: #fff; }
+    .secondary { background: #fff4de; color: #a16207; }
+    .ghost { background: var(--soft); color: var(--accent); }
+
+    .status {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .status.success {
+      background: #ecfdf5;
+      border-color: #bbf7d0;
+      color: #166534;
+    }
+
+    .status.error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: var(--error);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #f7efe1;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #efe5d5;
+      border-right: 1px solid #f7ecdc;
+      font-size: 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #fffaf1;
+      color: #7c5a29;
+    }
+
+    tr:nth-child(even) td { background: #fffdfa; }
+
+    .note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fff7e7;
+      border: 1px solid #f5dfae;
+      color: #8a5b00;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .inline { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">格式保留版</div>
+      <h1>菜單過敏原標示小幫手</h1>
+      <p class="lead">
+        這版改用比較重視保留原始 Excel 樣式的處理方式。目標是只改菜單文字本身，
+        讓日期、欄寬、格式和其他不相關內容盡量維持原來的樣子。
+      </p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>1. 上傳與設定</h2>
+        <p class="subtext">
+          預設處理範圍是 D4:I25，標記符號是 ☆。如果別的學校版型不同，可以自己改範圍。
+        </p>
+
+        <div class="field">
+          <label for="fileInput">菜單 Excel 檔案</label>
+          <input id="fileInput" type="file" accept=".xlsx">
+        </div>
+
+        <div class="inline">
+          <div class="field">
+            <label for="rangeInput">處理範圍</label>
+            <input id="rangeInput" type="text" value="D4:I25" placeholder="例如 D4:I25">
+          </div>
+          <div class="field">
+            <label for="markerInput">標記符號</label>
+            <input id="markerInput" type="text" value="☆" maxlength="4">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="whitelistInput">白名單</label>
+          <textarea id="whitelistInput" placeholder="每行一個品名，或用逗號分隔。白名單中的品名不加標記。"></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="previewOriginalBtn" class="ghost" type="button">看原始預覽</button>
+          <button id="previewProcessedBtn" class="secondary" type="button">看處理後預覽</button>
+          <button id="downloadBtn" class="primary" type="button">下載處理後的 Excel</button>
+        </div>
+
+        <div id="statusBox" class="status">
+          請先上傳 Excel。這版會盡量保留原始格式，只修改你指定範圍內的菜單文字。
+        </div>
+
+        <div class="note">
+          建議用一般 Chrome 或 Edge 開啟這個檔案再下載。Codex 內建瀏覽器對 `file:///` 的下載限制仍可能干擾測試。
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. 預覽區</h2>
+        <div class="chip-row">
+          <span id="rangeChip" class="chip">範圍 D4:I25</span>
+          <span id="sheetChip" class="chip">尚未載入工作表</span>
+        </div>
+        <p id="previewLabel" class="subtext">尚未載入資料</p>
+
+        <div class="table-wrap">
+          <table id="previewTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/xlsx-populate@1.21.0/browser/xlsx-populate-no-encryption.min.js"></script>
+  <script>
+    const els = {
+      fileInput: document.getElementById("fileInput"),
+      rangeInput: document.getElementById("rangeInput"),
+      markerInput: document.getElementById("markerInput"),
+      whitelistInput: document.getElementById("whitelistInput"),
+      previewOriginalBtn: document.getElementById("previewOriginalBtn"),
+      previewProcessedBtn: document.getElementById("previewProcessedBtn"),
+      downloadBtn: document.getElementById("downloadBtn"),
+      statusBox: document.getElementById("statusBox"),
+      rangeChip: document.getElementById("rangeChip"),
+      sheetChip: document.getElementById("sheetChip"),
+      previewLabel: document.getElementById("previewLabel"),
+      previewTable: document.getElementById("previewTable")
+    };
+
+    const state = {
+      file: null,
+      fileData: null,
+      workbook: null
+    };
+
+    function setStatus(message, tone) {
+      els.statusBox.className = tone ? `status ${tone}` : "status";
+      els.statusBox.textContent = message;
+    }
+
+    function valueToText(value) {
+      if (value == null) return "";
+      if (value instanceof Date) {
+        const y = value.getFullYear();
+        const m = String(value.getMonth() + 1).padStart(2, "0");
+        const d = String(value.getDate()).padStart(2, "0");
+        return `${y}/${m}/${d}`;
+      }
+      if (typeof value === "object") {
+        if (typeof value.text === "function") {
+          return String(value.text());
+        }
+        if (typeof value.richText === "function") {
+          return String(value.richText());
+        }
+        if (Array.isArray(value)) {
+          return value.map(valueToText).join("");
+        }
+      }
+      return String(value);
+    }
+
+    function normalizeDish(value) {
+      return valueToText(value)
+        .replace(/^[*＊★☆※\s]+|[*＊★☆※\s]+$/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function parseWhitelist() {
+      return new Set(
+        els.whitelistInput.value
+          .split(/[\r\n,，、;；]+/)
+          .map(normalizeDish)
+          .filter(Boolean)
+      );
+    }
+
+    function colLettersToNumber(letters) {
+      return letters.toUpperCase().split("").reduce((sum, ch) => sum * 26 + (ch.charCodeAt(0) - 64), 0);
+    }
+
+    function numberToColLetters(num) {
+      let n = num;
+      let out = "";
+      while (n > 0) {
+        const rem = (n - 1) % 26;
+        out = String.fromCharCode(65 + rem) + out;
+        n = Math.floor((n - 1) / 26);
+      }
+      return out;
+    }
+
+    function getRangeConfig() {
+      const raw = (els.rangeInput.value || "").trim().toUpperCase();
+      const match = raw.match(/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/);
+      if (!match) {
+        throw new Error("處理範圍格式請寫成像 D4:I25 這樣。");
+      }
+
+      const [, sc, sr, ec, er] = match;
+      const range = {
+        startCol: colLettersToNumber(sc),
+        startRow: Number(sr),
+        endCol: colLettersToNumber(ec),
+        endRow: Number(er)
+      };
+
+      if (
+        !Number.isInteger(range.startRow) ||
+        !Number.isInteger(range.endRow) ||
+        range.startRow < 1 ||
+        range.endRow < range.startRow ||
+        range.startCol < 1 ||
+        range.endCol < range.startCol
+      ) {
+        throw new Error("處理範圍無效，請確認起點在終點前面。");
+      }
+
+      return range;
+    }
+
+    function formatRange(range) {
+      return `${numberToColLetters(range.startCol)}${range.startRow}:${numberToColLetters(range.endCol)}${range.endRow}`;
+    }
+
+    function syncRangeChip() {
+      try {
+        els.rangeChip.textContent = `範圍 ${formatRange(getRangeConfig())}`;
+      } catch {
+        els.rangeChip.textContent = "範圍格式錯誤";
+      }
+    }
+
+    function cloneWorkbook() {
+      if (!state.fileData) {
+        throw new Error("請先上傳 Excel。");
+      }
+      return XlsxPopulate.fromDataAsync(state.fileData.slice(0));
+    }
+
+    async function applyMarks(workbook) {
+      const marker = (els.markerInput.value || "☆").trim() || "☆";
+      const whitelist = parseWhitelist();
+      const range = getRangeConfig();
+
+      workbook.sheets().forEach((sheet) => {
+        for (let row = range.startRow; row <= range.endRow; row += 1) {
+          for (let col = range.startCol; col <= range.endCol; col += 1) {
+            const cell = sheet.cell(row, col);
+            const value = cell.value();
+            if (value == null || value === "") continue;
+
+            const normalized = normalizeDish(value);
+            if (!normalized) continue;
+
+            const nextValue = whitelist.has(normalized) ? normalized : `${marker}${normalized}`;
+            cell.value(nextValue);
+          }
+        }
+      });
+
+      return workbook;
+    }
+
+    function getPreviewRows(workbook) {
+      const range = getRangeConfig();
+      const sheet = workbook.sheet(0);
+      if (!sheet) {
+        throw new Error("找不到工作表內容。");
+      }
+
+      const rows = [];
+      const headerRowIndex = Math.max(range.startRow - 1, 1);
+      const headers = [];
+      for (let col = range.startCol; col <= range.endCol; col += 1) {
+        const value = sheet.cell(headerRowIndex, col).value();
+        headers.push(value == null ? numberToColLetters(col) : valueToText(value));
+      }
+      rows.push(headers);
+
+      for (let row = range.startRow; row <= range.endRow; row += 1) {
+        const line = [];
+        let hasValue = false;
+        for (let col = range.startCol; col <= range.endCol; col += 1) {
+          const value = sheet.cell(row, col).value();
+          const text = valueToText(value);
+          if (text.trim()) hasValue = true;
+          line.push(text);
+        }
+        if (hasValue) rows.push(line);
+      }
+
+      return {
+        sheetName: sheet.name(),
+        rows
+      };
+    }
+
+    function renderPreview(matrix, label) {
+      const thead = els.previewTable.querySelector("thead");
+      const tbody = els.previewTable.querySelector("tbody");
+      thead.innerHTML = "";
+      tbody.innerHTML = "";
+
+      const [head, ...bodyRows] = matrix.rows;
+      const trHead = document.createElement("tr");
+      head.forEach((text) => {
+        const th = document.createElement("th");
+        th.textContent = text;
+        trHead.appendChild(th);
+      });
+      thead.appendChild(trHead);
+
+      bodyRows.forEach((row) => {
+        const tr = document.createElement("tr");
+        row.forEach((text) => {
+          const td = document.createElement("td");
+          td.textContent = text;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+
+      els.sheetChip.textContent = `工作表 ${matrix.sheetName}`;
+      els.previewLabel.textContent = label;
+    }
+
+    async function loadFile() {
+      const file = els.fileInput.files && els.fileInput.files[0];
+      if (!file) {
+        state.file = null;
+        state.fileData = null;
+        state.workbook = null;
+        setStatus("尚未選擇檔案。");
+        return;
+      }
+
+      if (!window.XlsxPopulate) {
+        setStatus("Excel 模組尚未載入完成，請稍後再試。", "error");
+        return;
+      }
+
+      try {
+        state.file = file;
+        state.fileData = await file.arrayBuffer();
+        state.workbook = await XlsxPopulate.fromDataAsync(state.fileData.slice(0));
+        const preview = getPreviewRows(state.workbook);
+        renderPreview(preview, "原始預覽");
+        syncRangeChip();
+        setStatus(`已載入 ${file.name}，可以預覽或下載處理後的 Excel。`, "success");
+      } catch (error) {
+        console.error(error);
+        setStatus("檔案讀取失敗，請確認是可開啟的 .xlsx 檔。", "error");
+      }
+    }
+
+    async function previewOriginal() {
+      try {
+        const workbook = await cloneWorkbook();
+        renderPreview(getPreviewRows(workbook), "原始預覽");
+        setStatus("已顯示原始預覽。");
+      } catch (error) {
+        console.error(error);
+        setStatus(error.message || "原始預覽失敗。", "error");
+      }
+    }
+
+    async function previewProcessed() {
+      try {
+        const workbook = await applyMarks(await cloneWorkbook());
+        renderPreview(getPreviewRows(workbook), "處理後預覽");
+        setStatus("已顯示處理後預覽。", "success");
+      } catch (error) {
+        console.error(error);
+        setStatus(error.message || "處理後預覽失敗。", "error");
+      }
+    }
+
+    async function downloadProcessed() {
+      if (!state.fileData || !state.file) {
+        setStatus("請先上傳 Excel。", "error");
+        return;
+      }
+
+      try {
+        const workbook = await applyMarks(await cloneWorkbook());
+        const blob = await workbook.outputAsync();
+        const baseName = state.file.name.replace(/\.[^.]+$/, "");
+        const fileName = `${baseName}_處理後.xlsx`;
+
+        if (window.navigator && typeof window.navigator.msSaveOrOpenBlob === "function") {
+          window.navigator.msSaveOrOpenBlob(blob, fileName);
+        } else {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+
+        setStatus("已開始下載處理後的 Excel。", "success");
+      } catch (error) {
+        console.error(error);
+        setStatus(
+          (error && error.message) || "下載失敗。若你是在 Codex 內建瀏覽器測試，請改用一般 Chrome 或 Edge。",
+          "error"
+        );
+      }
+    }
+
+    els.fileInput.addEventListener("change", loadFile);
+    els.rangeInput.addEventListener("input", syncRangeChip);
+    els.previewOriginalBtn.addEventListener("click", previewOriginal);
+    els.previewProcessedBtn.addEventListener("click", previewProcessed);
+    els.downloadBtn.addEventListener("click", downloadProcessed);
+    syncRangeChip();
+  </script>
+</body>
+</html>
